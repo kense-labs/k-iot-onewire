@@ -1,4 +1,4 @@
-namespace core;
+namespace iot_onewire_core;
 
 import std;
 

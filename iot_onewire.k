@@ -1,7 +1,7 @@
 namespace iot_onewire;
 
 import std;
-import .internal.core;
+import .internal.iot_onewire_core;
 
 struct OneWireTemp {
     ok:          bool = false,
@@ -20,7 +20,7 @@ fn read_measurement(scratch: const u8[:]) -> OneWireTemp {
     if scratch.len < 9 {
         return OneWireTemp { ok: false, rc: 1, .. };
     }
-    let crc = core::crc8_maxim(scratch, 8);
+    let crc = iot_onewire_core::crc8_maxim(scratch, 8);
     if crc != (scratch[8] as i64) {
         return OneWireTemp { ok: false, rc: 2, crc_calc: crc, .. };
     }
