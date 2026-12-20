@@ -1,6 +1,6 @@
 # k-iot-onewire
 
-K1867 · 单总线读数 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1867 · 单总线读数 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Dallas/Maxim 1-Wire DS18B20 9 字节暂存器温度读数解析，执行标准 CRC-8/MAXIM (多项式 0x8C) 校验与有符号温度定点转换。
 
@@ -11,7 +11,7 @@ Dallas/Maxim 1-Wire DS18B20 9 字节暂存器温度读数解析，执行标准 C
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import iot_onewire;`：
 
 ```sh
-k add kense-labs/k-iot-onewire --version "^0.1.0"
+k add kense-labs/k-iot-onewire --version "^0.1.1"
 k lock
 k audit
 ```
