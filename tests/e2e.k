@@ -12,5 +12,11 @@ fn main() {
     let rb = iot_onewire::read_measurement(bad_sp[..]);
     assert(!rb.ok && rb.rc == 2);
     assert(iot_onewire::onewire_diagnostic(rb.rc) == "onewire_crc8_mismatch");
+
+    let short_sp: const u8[4] = [0, 0, 0, 0];
+    let b1 = iot_onewire::read_measurement(short_sp[..]);
+    assert(!b1.ok && b1.rc == 1);
+    assert(iot_onewire::onewire_diagnostic(0) == "ok");
+    assert(iot_onewire::onewire_diagnostic(1) == "truncated_onewire_scratchpad");
     print("E2E OK");
 }
