@@ -1,0 +1,8 @@
+{
+  "scope": "Dallas/Maxim 1-Wire DS18B20 9 字节暂存器温度读数解析，执行标准 CRC-8/MAXIM (多项式 0x8C) 校验与有符号温度定点转换。",
+  "domain": "合法正/负温度暂存器、CRC 破坏与截断帧共 16 组单总线读数验证。",
+  "mutant": [
+    "    if crc != (scratch[8] as i64) {",
+    "    if false {"
+  ]
+}
