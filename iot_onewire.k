@@ -10,13 +10,13 @@ struct OneWireTemp {
     crc_calc:    i64  = 0,
 }
 
-fn onewire_diagnostic(rc: i64) -> const u8[:] {
+inline fn onewire_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_onewire_scratchpad"; }
     return "onewire_crc8_mismatch";
 }
 
-fn read_measurement(scratch: const u8[:]) -> OneWireTemp {
+inline fn read_measurement(scratch: const u8[:]) -> OneWireTemp {
     if scratch.len < 9 {
         return OneWireTemp { ok: false, rc: 1, .. };
     }

@@ -2,7 +2,7 @@ namespace iot_onewire_core;
 
 import std;
 
-fn crc8_maxim(buf: const u8[:], n: i64) -> i64 {
+inline fn crc8_maxim(buf: const u8[:], n: i64) -> i64 {
     var crc: i64 = 0;
     for i in 0..n {
         var b = buf[i] as i64;
